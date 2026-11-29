@@ -1,0 +1,12 @@
+# Dados locais e testes: nao publicar
+.360go-id
+*.txt
+teste-download/
+teste_go3s*.py
+ref/
+
+# Build
+app/.build/
+app/dist/
+app/build.log
+.DS_Store
