@@ -29,7 +29,7 @@
 - **Lista os arquivos por dia** e marca o que ainda não está no Mac.
 - **Importa a 17 a 18 MB/s**, com retomada: se a conexão cair, continua de onde parou.
 - **Confere cada arquivo** contra o tamanho informado pela câmera e preserva a data da gravação.
-- **Se atualiza sozinho** a partir das Releases deste repositório.
+- **Se atualiza sozinho**: quando há versão nova nas Releases deste repositório, uma faixa no topo oferece "Atualizar agora".
 - **Só lê da câmera.** Nada é apagado nem alterado nela.
 
 ## Instalação
@@ -55,11 +55,6 @@ Os arquivos vão para `~/Movies/GO3S`, ou para a pasta que você escolher no rod
 
 > [!IMPORTANT]
 > Enquanto o Mac está na rede da câmera ele fica **sem internet**. É assim que a câmera funciona: a rede dela não tem saída para a web.
-
-<div align="center">
-<img src="docs/atualizacao.png" width="760" alt="Aviso de atualização disponível">
-<br><sub>Quando há versão nova, o app avisa e se atualiza com um clique.</sub>
-</div>
 
 ## Como funciona
 
