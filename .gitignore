@@ -10,3 +10,6 @@ app/.build/
 app/dist/
 app/build.log
 .DS_Store
+
+# Clone separado do repositorio (nao faz parte do codigo)
+360send/

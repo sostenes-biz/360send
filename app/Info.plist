@@ -12,7 +12,7 @@
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
-    <key>Go360UpdateRepo</key><string>sostenes-biz/360go</string>
+    <key>Go360UpdateRepo</key><string>sostenes-biz/360send</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSPrincipalClass</key><string>NSApplication</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
