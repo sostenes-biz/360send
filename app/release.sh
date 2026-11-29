@@ -1,6 +1,6 @@
 #!/bin/bash
-# Publica uma versao nova do 360go no GitHub Releases.
-# O app instalado ve a release, baixa o 360go.zip e se atualiza sozinho.
+# Publica uma versao nova do 360send no GitHub Releases.
+# O app instalado ve a release, baixa o 360send.zip e se atualiza sozinho.
 #
 # Uso:   ./release.sh 0.3.0 "O que mudou nesta versao"
 # Requer: gh (GitHub CLI) instalado e logado:  brew install gh && gh auth login
@@ -40,8 +40,10 @@ BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Info.plist 2>/dev/n
 ./build.sh || exit 1
 
 echo "Publicando v$VERSION em $REPO..."
-if gh release create "v$VERSION" dist/360go.zip dist/360go.dmg \
-     --repo "$REPO" --title "360go $VERSION" --notes "$NOTES"; then
+ASSETS="dist/360send.zip dist/360send.dmg"
+[ -f dist/360go.zip ] && ASSETS="$ASSETS dist/360go.zip"
+if gh release create "v$VERSION" $ASSETS \
+     --repo "$REPO" --title "360send $VERSION" --notes "$NOTES"; then
   echo "PUBLICADO: https://github.com/$REPO/releases/tag/v$VERSION"
   echo "Lembre de fazer commit do Info.plist com a versao nova."
 else

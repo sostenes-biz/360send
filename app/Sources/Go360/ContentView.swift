@@ -102,7 +102,7 @@ struct ContentView: View {
             }
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
-                    Text("360go")
+                    Text("360send")
                         .font(.title2)
                         .bold()
                     StatusPill(connected: model.connected, busy: model.busy && !model.importing)

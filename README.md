@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="app/AppIcon.png" width="128" alt="Ícone do 360go">
+<img src="app/AppIcon.png" width="128" alt="Ícone do 360send">
 
-# 360go
+# 360send
 
 **Importe os vídeos e fotos da Insta360 GO 3S para o Mac por Wi-Fi, sem cabo e sem passar pelo celular.**
 
@@ -15,7 +15,7 @@
 
 <br>
 
-<img src="docs/inicio.png" width="760" alt="Janela do 360go">
+<img src="docs/inicio.png" width="760" alt="Janela do 360send">
 
 </div>
 
@@ -34,13 +34,13 @@
 
 ## Instalação
 
-1. Baixe o `360go.dmg` da [última versão](https://github.com/sostenes-biz/360send/releases/latest).
-2. Abra o DMG e arraste o **360go** para **Aplicativos**.
+1. Baixe o `360send.dmg` da [última versão](https://github.com/sostenes-biz/360send/releases/latest).
+2. Abra o DMG e arraste o **360send** para **Aplicativos**.
 3. Abra o app. Como ele ainda não é assinado com um certificado da Apple, o macOS bloqueia a primeira abertura:
    vá em **Ajustes do Sistema → Privacidade e Segurança** e clique em **Abrir Mesmo Assim**.
 4. Aceite os pedidos de **Bluetooth** e **Rede local**. Sem eles o app não acha a câmera.
 
-Requisitos: macOS 13 ou mais novo e uma Insta360 GO 3S com o Action Pod.
+Requisitos: macOS 13 ou mais novo e uma Insta360 GO 3S com o Action Pod. Desenvolvido e testado no macOS 26.
 
 ## Como usar
 
@@ -65,7 +65,7 @@ Os arquivos vão para `~/Movies/GO3S`, ou para a pasta que você escolher no rod
 
 ```mermaid
 sequenceDiagram
-    participant Mac as 360go (Mac)
+    participant Mac as 360send (Mac)
     participant Cam as GO 3S
     Mac->>Cam: Bluetooth: conectar e, se preciso, acordar
     Cam-->>Mac: sincronização
@@ -148,7 +148,7 @@ cd 360send/app
 ./build.sh
 ```
 
-O resultado fica em `app/dist`: `360go.app`, `360go.dmg` e `360go.zip`. Com `./build.sh --install` o app é copiado para Aplicativos e aberto.
+O resultado fica em `app/dist`: `360send.app`, `360send.dmg` e `360send.zip`. Com `./build.sh --install` o app é copiado para Aplicativos e aberto.
 
 <details>
 <summary><b>Publicar uma versão</b></summary>
@@ -158,7 +158,8 @@ O resultado fica em `app/dist`: `360go.app`, `360go.dmg` e `360go.zip`. Com `./b
 O app procura a release mais recente deste repositório. Para ele enxergar uma versão nova:
 
 - a tag precisa ter o formato `v0.4.0`;
-- a release precisa ter o arquivo `360go.zip` anexado;
+- a release precisa ter o arquivo `360send.zip` anexado;
+- enquanto houver instalações da 0.3.0 (que se chamava 360go), anexe também o `360go.zip` gerado pelo build;
 - não pode ser pré-release.
 
 Com o GitHub CLI autenticado:
@@ -168,7 +169,7 @@ cd app
 ./release.sh 0.4.0 "O que mudou"
 ```
 
-Antes de trocar o app instalado, o 360go confere o SHA-256 do download, o identificador do pacote, o número da versão e a assinatura.
+Antes de trocar o app instalado, o 360send confere o SHA-256 do download, o identificador do pacote, o número da versão e a assinatura.
 
 </details>
 
@@ -202,12 +203,12 @@ go3s.py                  importador por linha de comando
 O protocolo foi montado a partir de testes na câmera e do trabalho de três projetos abertos:
 
 - [insta360-go-ultra-transfer](https://github.com/veelenga/insta360-go-ultra-transfer), de Vitalii Elenhaupt (MIT)
-- [insta360-go3s-mac-import](https://github.com/Cedric-Hsu/insta360-go3s-mac-import), de Cedric Hsu (MIT)
+- [insta360-go3s-mac-import](https://github.com/Cedric-Hsu/insta360-go3s-mac-import), de Cedric-Hsu (MIT)
 - [insta360ctl](https://github.com/xaionaro-go/insta360ctl), pela documentação do protocolo Bluetooth
 
 ## English
 
-**360go** imports videos and photos from the Insta360 GO 3S to a Mac over Wi-Fi. It wakes the camera over Bluetooth, turns on its Wi-Fi, joins the camera network, lists the files by day and downloads them with resume at about 17 to 18 MB/s. It only reads from the camera.
+**360send** imports videos and photos from the Insta360 GO 3S to a Mac over Wi-Fi. It wakes the camera over Bluetooth, turns on its Wi-Fi, joins the camera network, lists the files by day and downloads them with resume at about 17 to 18 MB/s. It only reads from the camera.
 
 Download the DMG from the [latest release](https://github.com/sostenes-biz/360send/releases/latest), drag the app to Applications, and allow Bluetooth and Local Network access. The app is not notarized, so the first launch has to be approved in System Settings → Privacy & Security. The interface is in Portuguese.
 

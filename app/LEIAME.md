@@ -1,4 +1,4 @@
-# 360go (app para Mac)
+# 360send (app para Mac)
 
 Importa fotos e vídeos da Insta360 GO 3S por Wi-Fi. Projeto pessoal, não oficial.
 
@@ -9,7 +9,7 @@ cd ~/Documents/GitHub/360go/app
 ./build.sh
 ```
 
-Saída em `dist/360go.app` e `dist/360go.dmg`. O registro da compilação fica em `build.log`.
+Saída em `dist/360send.app` e `dist/360send.dmg`. O registro da compilação fica em `build.log`.
 Precisa do Xcode (ou das Command Line Tools) instalado.
 
 ## Como funciona
@@ -28,7 +28,7 @@ O app só lê da câmera; não apaga nada nela.
 | Sessão TCP 6666, lista, autorização, download HTTP | validado no firmware v1.3.59 (via `go3s.py`) |
 | Bluetooth (acordar e ligar o Wi-Fi) | experimental: formato documentado para a GO 3, ainda não validado na GO 3S |
 
-Registro do app: `~/Library/Logs/360go.log` (ou o botão "Copiar registro").
+Registro do app: `~/Library/Logs/360send.log` (ou o botão "Copiar registro").
 
 ## Créditos de protocolo
 

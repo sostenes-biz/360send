@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila o 360go e gera dist/360go.app, dist/360go.dmg e dist/360go.zip.
+# Compila o 360send e gera dist/360send.app, dist/360send.dmg e dist/360send.zip.
 # Uso:
 #   ./build.sh             compila e empacota
 #   ./build.sh --install   compila, instala em /Applications e abre o app
@@ -29,7 +29,7 @@ if [ ! -f "$BIN" ]; then
   exit 1
 fi
 
-APP="dist/360go.app"
+APP="dist/360send.app"
 rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Go360"
@@ -57,35 +57,50 @@ if ! codesign --force --sign - "$APP" >> "$LOG" 2>&1; then
 fi
 
 # Zip usado pela atualizacao automatica.
-if ! ditto -c -k --keepParent "$APP" dist/360go.zip >> "$LOG" 2>&1; then
+if ! ditto -c -k --keepParent "$APP" dist/360send.zip >> "$LOG" 2>&1; then
   echo "ERRO ao criar o zip (veja build.log)"
   exit 1
 fi
+
+# Zip de transicao: a versao 0.3.0 se chamava 360go e so procura por
+# "360go.zip" contendo "360go.app". Pode ser removido algumas versoes adiante.
+LEGACY="dist/legado"
+mkdir -p "$LEGACY"
+if ditto "$APP" "$LEGACY/360go.app" >> "$LOG" 2>&1 && \
+   ditto -c -k --keepParent "$LEGACY/360go.app" dist/360go.zip >> "$LOG" 2>&1; then
+  :
+else
+  echo "AVISO: nao consegui gerar o zip de transicao 360go.zip (veja build.log)"
+fi
+rm -rf "$LEGACY"
 
 STAGE="dist/dmg"
 mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
-if ! hdiutil create -volname "360go" -srcfolder "$STAGE" -ov -format UDZO dist/360go.dmg >> "$LOG" 2>&1; then
+if ! hdiutil create -volname "360send" -srcfolder "$STAGE" -ov -format UDZO dist/360send.dmg >> "$LOG" 2>&1; then
   echo "ERRO ao criar o DMG (veja build.log)"
   exit 1
 fi
 rm -rf "$STAGE"
 
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist 2>/dev/null)"
-echo "PRONTO: 360go $VERSION"
+echo "PRONTO: 360send $VERSION"
 echo "  App: $(pwd)/$APP"
-echo "  DMG: $(pwd)/dist/360go.dmg"
-echo "  Zip: $(pwd)/dist/360go.zip"
+echo "  DMG: $(pwd)/dist/360send.dmg"
+echo "  Zip: $(pwd)/dist/360send.zip"
 echo "OK $VERSION" >> "$LOG"
 
 if [ "$INSTALL" = "1" ]; then
+  osascript -e 'tell application "360send" to quit' >/dev/null 2>&1
   osascript -e 'tell application "360go" to quit' >/dev/null 2>&1
   sleep 1
+  # Remove a instalacao com o nome antigo, se existir.
   rm -rf "/Applications/360go.app"
-  if ditto "$APP" "/Applications/360go.app"; then
-    echo "Instalado em /Applications/360go.app"
-    open "/Applications/360go.app"
+  rm -rf "/Applications/360send.app"
+  if ditto "$APP" "/Applications/360send.app"; then
+    echo "Instalado em /Applications/360send.app"
+    open "/Applications/360send.app"
   else
     echo "ERRO ao instalar em /Applications"
     exit 1

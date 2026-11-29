@@ -9,10 +9,11 @@ struct UpdateInfo {
 }
 
 /// Atualização pelo GitHub Releases do repositório indicado em
-/// `Go360UpdateRepo` (Info.plist). A release precisa ter o arquivo `360go.zip`.
+/// `Go360UpdateRepo` (Info.plist). A release precisa ter o arquivo `360send.zip`
+/// (o nome antigo `360go.zip` ainda é aceito).
 /// Os métodos são bloqueantes: chame-os fora da thread principal.
 enum Updater {
-    static let assetName = "360go.zip"
+    static let assetNames = ["360send.zip", "360go.zip"]
 
     static var repo: String {
         return (Bundle.main.object(forInfoDictionaryKey: "Go360UpdateRepo") as? String) ?? ""
@@ -70,7 +71,14 @@ enum Updater {
         let version = tag.hasPrefix("v") ? String(tag.dropFirst()) : tag
         let notes = (json["body"] as? String) ?? ""
         let assets = (json["assets"] as? [[String: Any]]) ?? []
-        guard let asset = assets.first(where: { ($0["name"] as? String) == assetName }),
+        var chosen: [String: Any]?
+        for name in assetNames {
+            if let match = assets.first(where: { ($0["name"] as? String) == name }) {
+                chosen = match
+                break
+            }
+        }
+        guard let asset = chosen,
               let link = asset["browser_download_url"] as? String,
               let zipURL = URL(string: link) else {
             return nil
@@ -93,13 +101,13 @@ enum Updater {
             throw CameraError("Este executável não está dentro de um app; atualize pelo build.")
         }
         if bundlePath.contains("/AppTranslocation/") || bundlePath.hasPrefix("/Volumes/") {
-            throw CameraError("Mova o 360go para a pasta Aplicativos e abra de lá antes de atualizar.")
+            throw CameraError("Mova o 360send para a pasta Aplicativos e abra de lá antes de atualizar.")
         }
         guard fm.isWritableFile(atPath: bundleURL.deletingLastPathComponent().path) else {
-            throw CameraError("Sem permissão para gravar na pasta onde o 360go está instalado.")
+            throw CameraError("Sem permissão para gravar na pasta onde o 360send está instalado.")
         }
 
-        let work = fm.temporaryDirectory.appendingPathComponent("360go-update-\(UUID().uuidString)")
+        let work = fm.temporaryDirectory.appendingPathComponent("360send-update-\(UUID().uuidString)")
         try fm.createDirectory(at: work, withIntermediateDirectories: true)
 
         status("Baixando a versão \(info.version)…")
@@ -115,7 +123,7 @@ enum Updater {
                 throw CameraError("O arquivo baixado não confere com o publicado. Atualização cancelada.")
             }
         }
-        let zip = work.appendingPathComponent(assetName)
+        let zip = work.appendingPathComponent("update.zip")
         try data.write(to: zip)
 
         status("Conferindo a atualização…")
@@ -124,12 +132,15 @@ enum Updater {
         guard unzipCode == 0 else {
             throw CameraError("Não consegui abrir o pacote da atualização (\(unzipOutput)).")
         }
-        let newApp = unpacked.appendingPathComponent("360go.app")
+        let unpackedItems = (try? fm.contentsOfDirectory(at: unpacked, includingPropertiesForKeys: nil)) ?? []
+        guard let newApp = unpackedItems.first(where: { $0.pathExtension == "app" }) else {
+            throw CameraError("O pacote baixado não contém o app.")
+        }
         guard let newBundle = Bundle(url: newApp),
               newBundle.bundleIdentifier == Bundle.main.bundleIdentifier,
               let newVersion = newBundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
               isNewer(newVersion, than: currentVersion) else {
-            throw CameraError("O pacote baixado não é uma versão mais nova do 360go.")
+            throw CameraError("O pacote baixado não é uma versão mais nova do 360send.")
         }
         let (signCode, _) = Shell.run("/usr/bin/codesign", ["--verify", "--deep", newApp.path])
         guard signCode == 0 else {

@@ -182,7 +182,7 @@ final class BLEClient: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate 
         case .poweredOff:
             finishReady("O Bluetooth do Mac está desligado.")
         case .unauthorized:
-            finishReady("O 360go não tem permissão de Bluetooth. Libere em Ajustes do Sistema → Privacidade e Segurança → Bluetooth.")
+            finishReady("O 360send não tem permissão de Bluetooth. Libere em Ajustes do Sistema → Privacidade e Segurança → Bluetooth.")
         case .unsupported:
             finishReady("Este Mac não tem Bluetooth LE disponível.")
         default:

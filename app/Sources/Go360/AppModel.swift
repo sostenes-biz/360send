@@ -113,7 +113,7 @@ final class AppModel: ObservableObject {
         }
         let logs = home.appendingPathComponent("Library/Logs")
         try? FileManager.default.createDirectory(at: logs, withIntermediateDirectories: true)
-        logFile = logs.appendingPathComponent("360go.log")
+        logFile = logs.appendingPathComponent("360send.log")
     }
 
     // MARK: dados para a interface

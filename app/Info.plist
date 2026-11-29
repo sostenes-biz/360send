@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>360go</string>
+	<string>360send</string>
 	<key>CFBundleExecutable</key>
 	<string>Go360</string>
 	<key>CFBundleIconFile</key>
@@ -13,11 +13,11 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>360go</string>
+	<string>360send</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.3.0</string>
+	<string>0.3.1</string>
 	<key>CFBundleVersion</key>
 	<string>4</string>
 	<key>Go360UpdateRepo</key>
@@ -30,11 +30,11 @@
 		<true/>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>O 360go usa Bluetooth para acordar a câmera e ligar o Wi-Fi dela.</string>
+	<string>O 360send usa Bluetooth para acordar a câmera e ligar o Wi-Fi dela.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>O 360go conecta na câmera pela rede Wi-Fi dela para listar e baixar os arquivos.</string>
+	<string>O 360send conecta na câmera pela rede Wi-Fi dela para listar e baixar os arquivos.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>
